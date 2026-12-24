@@ -1,0 +1,978 @@
+{
+ "version": 1,
+ "products": [
+  {
+   "id": "layton",
+   "name": "Parfums de Marly Layton Exclusif",
+   "cat": "niche",
+   "popularity": "top",
+   "tags": {
+    "vibe": [
+     "sweet",
+     "woody",
+     "spicy"
+    ],
+    "intensity": "loud",
+    "season": "winter",
+    "occasion": "special",
+    "budget": "lux"
+   },
+   "accords": [
+    "vanilla",
+    "spice",
+    "oud"
+   ],
+   "notes": [
+    [
+     "apple",
+     "bergamot",
+     "cardamom"
+    ],
+    [
+     "lavender",
+     "geranium"
+    ],
+    [
+     "vanilla",
+     "oud",
+     "sandalwood"
+    ]
+   ],
+   "blurb": "The richer, darker Layton — crisp apple over a deep vanilla-oud base. A statement for nights out.",
+   "cents": {
+    "2": 1300,
+    "3": 1750,
+    "5": 2600,
+    "10": 4750,
+    "20": 8850
+   }
+  },
+  {
+   "id": "endymion",
+   "name": "Penhaligon's Endymion Concentré EDP",
+   "cat": "niche",
+   "popularity": "top",
+   "isNew": true,
+   "tags": {
+    "vibe": [
+     "woody",
+     "spicy",
+     "fresh"
+    ],
+    "intensity": "medium",
+    "season": "all",
+    "occasion": "office",
+    "budget": "high"
+   },
+   "accords": [
+    "lavender",
+    "leather",
+    "spice"
+   ],
+   "notes": [
+    [
+     "lavender",
+     "sage",
+     "bergamot"
+    ],
+    [
+     "geranium",
+     "suede"
+    ],
+    [
+     "leather",
+     "nutmeg",
+     "incense"
+    ]
+   ],
+   "blurb": "A refined English gentleman in a bottle — aromatic lavender and sage settling into soft suede and incense.",
+   "cents": {
+    "2": 1000,
+    "3": 1400,
+    "5": 2100,
+    "10": 3900,
+    "20": 7200
+   }
+  },
+  {
+   "id": "tf-orchid",
+   "name": "Tom Ford Black Orchid",
+   "cat": "niche",
+   "tags": {
+    "vibe": [
+     "oud",
+     "sweet",
+     "floral"
+    ],
+    "intensity": "loud",
+    "season": "winter",
+    "occasion": "date",
+    "budget": "high"
+   },
+   "accords": [
+    "vanilla",
+    "oud",
+    "floral"
+   ],
+   "notes": [
+    [
+     "truffle",
+     "blackcurrant",
+     "bergamot"
+    ],
+    [
+     "orchid",
+     "spices"
+    ],
+    [
+     "patchouli",
+     "chocolate",
+     "vanilla",
+     "incense"
+    ]
+   ],
+   "blurb": "Dark, opulent and unforgettable — black truffle and orchid melting into chocolate and patchouli.",
+   "cents": {
+    "2": 850,
+    "3": 1200,
+    "5": 1750,
+    "10": 3250,
+    "20": 6050
+   }
+  },
+  {
+   "id": "tf-oud",
+   "name": "Tom Ford Oud Wood",
+   "cat": "niche",
+   "popularity": "top",
+   "tags": {
+    "vibe": [
+     "oud",
+     "woody"
+    ],
+    "intensity": "medium",
+    "season": "winter",
+    "occasion": "special",
+    "budget": "lux"
+   },
+   "accords": [
+    "oud",
+    "spice"
+   ],
+   "notes": [
+    [
+     "rosewood",
+     "cardamom",
+     "pepper"
+    ],
+    [
+     "oud",
+     "sandalwood",
+     "vetiver"
+    ],
+    [
+     "tonka",
+     "amber"
+    ]
+   ],
+   "blurb": "The smoothest oud there is — creamy woods and cardamom, polished rather than smoky.",
+   "cents": {
+    "2": 1100,
+    "3": 1500,
+    "5": 2150,
+    "10": 4100,
+    "20": 7800
+   }
+  },
+  {
+   "id": "lv-mille",
+   "name": "Louis Vuitton Mille Feux",
+   "cat": "niche",
+   "tags": {
+    "vibe": [
+     "floral",
+     "sweet"
+    ],
+    "intensity": "medium",
+    "season": "all",
+    "occasion": "special",
+    "budget": "lux"
+   },
+   "accords": [
+    "fruity",
+    "leather",
+    "floral"
+   ],
+   "notes": [
+    [
+     "raspberry",
+     "saffron"
+    ],
+    [
+     "osmanthus"
+    ],
+    [
+     "leather"
+    ]
+   ],
+   "blurb": "Juicy raspberry and saffron wrapped in supple leather. Discontinued — once it’s gone, it’s gone.",
+   "limited": true,
+   "cents": {
+    "2": 1400,
+    "3": 1950,
+    "5": 2900,
+    "10": 5400,
+    "20": 10150
+   }
+  },
+  {
+   "id": "ultra-male",
+   "name": "JPG Ultra Male",
+   "cat": "designer",
+   "popularity": "top",
+   "tags": {
+    "vibe": [
+     "sweet"
+    ],
+    "intensity": "loud",
+    "season": "winter",
+    "occasion": "date",
+    "budget": "mid"
+   },
+   "accords": [
+    "vanilla",
+    "fruity",
+    "lavender"
+   ],
+   "notes": [
+    [
+     "pear",
+     "lavender",
+     "mint",
+     "bergamot"
+    ],
+    [
+     "cinnamon",
+     "sage"
+    ],
+    [
+     "vanilla",
+     "amber",
+     "patchouli"
+    ]
+   ],
+   "blurb": "Sweet pear and black vanilla that projects across the room. A certified compliment-getter.",
+   "cents": {
+    "2": 700,
+    "3": 950,
+    "5": 1400,
+    "10": 2600,
+    "20": 4750
+   }
+  },
+  {
+   "id": "le-beau",
+   "name": "JPG Le Beau EDP",
+   "cat": "designer",
+   "tags": {
+    "vibe": [
+     "fresh",
+     "sweet"
+    ],
+    "intensity": "medium",
+    "season": "summer",
+    "occasion": "daily",
+    "budget": "mid"
+   },
+   "accords": [
+    "fruity",
+    "vanilla"
+   ],
+   "notes": [
+    [
+     "pineapple",
+     "ginger"
+    ],
+    [
+     "iris",
+     "coconut"
+    ],
+    [
+     "tonka",
+     "sandalwood"
+    ]
+   ],
+   "blurb": "A tropical escape — pineapple and coconut over creamy tonka. Made for hot SG days.",
+   "cents": {
+    "2": 600,
+    "3": 850,
+    "5": 1300,
+    "10": 2400,
+    "20": 4300
+   }
+  },
+  {
+   "id": "sauvage-edt",
+   "name": "Dior Sauvage EDT",
+   "cat": "designer",
+   "popularity": "top",
+   "tags": {
+    "vibe": [
+     "fresh",
+     "spicy"
+    ],
+    "intensity": "loud",
+    "season": "all",
+    "occasion": "daily",
+    "budget": "mid"
+   },
+   "accords": [
+    "citrus",
+    "spice"
+   ],
+   "notes": [
+    [
+     "bergamot",
+     "pepper"
+    ],
+    [
+     "lavender",
+     "sichuan pepper",
+     "geranium"
+    ],
+    [
+     "ambroxan",
+     "cedar"
+    ]
+   ],
+   "blurb": "The modern classic — bright bergamot and peppery ambroxan. Works anywhere, anytime.",
+   "cents": {
+    "2": 650,
+    "3": 900,
+    "5": 1350,
+    "10": 2500,
+    "20": 4650
+   }
+  },
+  {
+   "id": "sauvage-edp",
+   "name": "Dior Sauvage EDP",
+   "cat": "designer",
+   "popularity": "top",
+   "tags": {
+    "vibe": [
+     "fresh",
+     "spicy",
+     "sweet"
+    ],
+    "intensity": "loud",
+    "season": "all",
+    "occasion": "date",
+    "budget": "mid"
+   },
+   "accords": [
+    "citrus",
+    "spice",
+    "vanilla"
+   ],
+   "notes": [
+    [
+     "bergamot"
+    ],
+    [
+     "lavender",
+     "star anise",
+     "nutmeg"
+    ],
+    [
+     "ambroxan",
+     "vanilla"
+    ]
+   ],
+   "blurb": "Sauvage, softened — the same fresh bite with a warmer vanilla and spice finish.",
+   "cents": {
+    "2": 750,
+    "3": 1100,
+    "5": 1550,
+    "10": 2900,
+    "20": 5400
+   }
+  },
+  {
+   "id": "homme-intense",
+   "name": "Dior Homme Intense",
+   "cat": "designer",
+   "tags": {
+    "vibe": [
+     "woody",
+     "floral"
+    ],
+    "intensity": "medium",
+    "season": "winter",
+    "occasion": "office",
+    "budget": "mid"
+   },
+   "accords": [
+    "floral",
+    "woody"
+   ],
+   "notes": [
+    [
+     "lavender"
+    ],
+    [
+     "iris",
+     "pear"
+    ],
+    [
+     "vetiver",
+     "cedar"
+    ]
+   ],
+   "blurb": "Powdery iris and soft woods — elegant, grown-up and quietly seductive.",
+   "cents": {
+    "2": 700,
+    "3": 950,
+    "5": 1400,
+    "10": 2600,
+    "20": 4750
+   }
+  },
+  {
+   "id": "prada-homme",
+   "name": "Prada L’Homme",
+   "cat": "designer",
+   "tags": {
+    "vibe": [
+     "fresh",
+     "woody"
+    ],
+    "intensity": "soft",
+    "season": "all",
+    "occasion": "office",
+    "budget": "mid"
+   },
+   "accords": [
+    "floral",
+    "citrus"
+   ],
+   "notes": [
+    [
+     "neroli",
+     "pepper",
+     "cardamom"
+    ],
+    [
+     "iris",
+     "violet",
+     "geranium"
+    ],
+    [
+     "amber",
+     "patchouli",
+     "cedar"
+    ]
+   ],
+   "blurb": "Clean-laundry iris and neroli. The ultimate office scent — polished, never loud.",
+   "cents": {
+    "2": 650,
+    "3": 900,
+    "5": 1350,
+    "10": 2500,
+    "20": 4650
+   }
+  },
+  {
+   "id": "eros",
+   "name": "Versace Eros",
+   "cat": "designer",
+   "tags": {
+    "vibe": [
+     "sweet",
+     "fresh",
+     "spicy"
+    ],
+    "intensity": "loud",
+    "season": "all",
+    "occasion": "date",
+    "budget": "mid"
+   },
+   "accords": [
+    "citrus",
+    "vanilla",
+    "fruity"
+   ],
+   "notes": [
+    [
+     "mint",
+     "green apple",
+     "lemon"
+    ],
+    [
+     "tonka",
+     "ambroxan",
+     "geranium"
+    ],
+    [
+     "vanilla",
+     "vetiver",
+     "cedar"
+    ]
+   ],
+   "blurb": "Mint, green apple and vanilla — a loud, fun crowd-pleaser for nights out.",
+   "cents": {
+    "2": 650,
+    "3": 900,
+    "5": 1300,
+    "10": 2400,
+    "20": 4300
+   }
+  },
+  {
+   "id": "stronger",
+   "name": "Stronger With You Parfum",
+   "cat": "designer",
+   "tags": {
+    "vibe": [
+     "sweet",
+     "spicy",
+     "woody"
+    ],
+    "intensity": "loud",
+    "season": "winter",
+    "occasion": "date",
+    "budget": "mid"
+   },
+   "accords": [
+    "vanilla",
+    "spice",
+    "leather"
+   ],
+   "notes": [
+    [
+     "pink pepper",
+     "mandarin"
+    ],
+    [
+     "lavender",
+     "sage",
+     "cinnamon"
+    ],
+    [
+     "vanilla",
+     "chestnut",
+     "leather"
+    ]
+   ],
+   "blurb": "Candied chestnut, vanilla and leather — cosy, warm and seriously addictive.",
+   "cents": {
+    "2": 750,
+    "3": 1100,
+    "5": 1550,
+    "10": 2900,
+    "20": 5400
+   }
+  },
+  {
+   "id": "adg-intense",
+   "name": "Giorgio Armani Acqua di Giò EDP Intense",
+   "cat": "designer",
+   "isNew": true,
+   "tags": {
+    "vibe": [
+     "fresh",
+     "aquatic",
+     "citrus"
+    ],
+    "intensity": "medium",
+    "season": "summer",
+    "occasion": "daily",
+    "budget": "mid"
+   },
+   "accords": [
+    "aquatic",
+    "citrus"
+   ],
+   "notes": [
+    [
+     "green apple",
+     "bergamot"
+    ],
+    [
+     "sea notes",
+     "sage"
+    ],
+    [
+     "amberwood",
+     "patchouli"
+    ]
+   ],
+   "blurb": "The legendary aquatic, turned up — salty sea breeze and crisp apple with a deeper woody trail.",
+   "cents": {
+    "2": 750,
+    "3": 1050,
+    "5": 1500,
+    "10": 2800,
+    "20": 5200
+   }
+  },
+  {
+   "id": "myslf",
+   "name": "YSL MYSLF L’Absolu",
+   "cat": "designer",
+   "isNew": true,
+   "tags": {
+    "vibe": [
+     "spicy",
+     "floral",
+     "woody"
+    ],
+    "intensity": "loud",
+    "season": "all",
+    "occasion": "date",
+    "budget": "high"
+   },
+   "accords": [
+    "spice",
+    "floral"
+   ],
+   "notes": [
+    [
+     "ginger",
+     "bergamot",
+     "cardamom"
+    ],
+    [
+     "orange blossom"
+    ],
+    [
+     "patchouli",
+     "woods"
+    ]
+   ],
+   "blurb": "The most intense MYSLF yet — cool ginger and cardamom over a rich orange-blossom and patchouli core.",
+   "cents": {
+    "2": 800,
+    "3": 1100,
+    "5": 1600,
+    "10": 3000,
+    "20": 5600
+   }
+  },
+  {
+   "id": "coral-fantasy",
+   "name": "Valentino Uomo Born in Roma Coral Fantasy",
+   "cat": "designer",
+   "tags": {
+    "vibe": [
+     "fresh",
+     "sweet",
+     "citrus"
+    ],
+    "intensity": "medium",
+    "season": "summer",
+    "occasion": "daily",
+    "budget": "mid"
+   },
+   "accords": [
+    "fruity",
+    "citrus"
+   ],
+   "notes": [
+    [
+     "pear",
+     "apple",
+     "bergamot"
+    ],
+    [
+     "sage",
+     "geranium"
+    ],
+    [
+     "tobacco",
+     "vetiver"
+    ]
+   ],
+   "blurb": "Juicy pear and apple with a smooth tobacco dry-down. Sunny, playful and easy to wear.",
+   "cents": {
+    "2": 750,
+    "3": 1100,
+    "5": 1500,
+    "10": 2800,
+    "20": 5200
+   }
+  },
+  {
+   "id": "y-edp",
+   "name": "YSL Y EDP",
+   "cat": "designer",
+   "popularity": "top",
+   "tags": {
+    "vibe": [
+     "fresh",
+     "woody",
+     "spicy"
+    ],
+    "intensity": "medium",
+    "season": "all",
+    "occasion": "office",
+    "budget": "mid"
+   },
+   "accords": [
+    "citrus",
+    "fruity",
+    "lavender"
+   ],
+   "notes": [
+    [
+     "apple",
+     "ginger",
+     "bergamot"
+    ],
+    [
+     "sage",
+     "juniper",
+     "geranium"
+    ],
+    [
+     "amberwood",
+     "tonka",
+     "cedar"
+    ]
+   ],
+   "blurb": "Fresh apple and sage over warm amberwood — the safest blind-buy in fragrance.",
+   "cents": {
+    "2": 700,
+    "3": 950,
+    "5": 1400,
+    "10": 2600,
+    "20": 4750
+   }
+  },
+  {
+   "id": "mashaer",
+   "name": "Mashaer Oud",
+   "cat": "arabic",
+   "isNew": true,
+   "tags": {
+    "vibe": [
+     "oud",
+     "sweet",
+     "woody"
+    ],
+    "intensity": "loud",
+    "season": "winter",
+    "occasion": "special",
+    "budget": "low"
+   },
+   "accords": [
+    "oud",
+    "vanilla"
+   ],
+   "notes": [
+    [
+     "sage",
+     "cotton candy"
+    ],
+    [
+     "freesia"
+    ],
+    [
+     "oud",
+     "vanilla"
+    ]
+   ],
+   "blurb": "Sweet cotton candy and freesia on a smooth vanilla-oud base. Big Arabic energy at an everyday price.",
+   "cents": {
+    "2": 350,
+    "3": 500,
+    "5": 750,
+    "10": 1400,
+    "20": 2600
+   }
+  },
+  {
+   "id": "island-dreams",
+   "name": "Khadlaj Island Dreams",
+   "cat": "arabic",
+   "soldOut": true,
+   "tags": {
+    "vibe": [
+     "sweet",
+     "fresh"
+    ],
+    "intensity": "medium",
+    "season": "summer",
+    "occasion": "date",
+    "budget": "low"
+   },
+   "accords": [
+    "fruity",
+    "vanilla"
+   ],
+   "notes": null,
+   "blurb": "A sweet, breezy island holiday in a bottle — fun, fresh and seriously good value.",
+   "cents": {
+    "2": 350,
+    "3": 500,
+    "5": 750,
+    "10": 1400,
+    "20": 2600
+   }
+  },
+  {
+   "id": "pacific-aurea",
+   "name": "Pacific Aura",
+   "cat": "arabic",
+   "tags": {
+    "vibe": [
+     "fresh",
+     "aquatic"
+    ],
+    "intensity": "medium",
+    "season": "summer",
+    "occasion": "daily",
+    "budget": "low"
+   },
+   "accords": [
+    "aquatic",
+    "citrus"
+   ],
+   "notes": null,
+   "blurb": "Cool, blue and aquatic — a refreshing everyday spray for humid days.",
+   "cents": {
+    "2": 450,
+    "3": 600,
+    "5": 900,
+    "10": 1750,
+    "20": 3150
+   }
+  }
+ ],
+ "sets": [
+  {
+   "id": "starter",
+   "name": "Starter Set",
+   "blurb": "Five easy crowd-pleasers, with Eros in a bigger size.",
+   "items": [
+    {
+     "id": "eros",
+     "size": "3"
+    },
+    {
+     "id": "mashaer",
+     "size": "2"
+    },
+    {
+     "id": "prada-homme",
+     "size": "2"
+    },
+    {
+     "id": "pacific-aurea",
+     "size": "2"
+    },
+    {
+     "id": "le-beau",
+     "size": "2"
+    }
+   ]
+  },
+  {
+   "id": "signature",
+   "name": "Signature Set",
+   "blurb": "The designer scents people ask for most, led by a 5ml Sauvage.",
+   "items": [
+    {
+     "id": "sauvage-edt",
+     "size": "5"
+    },
+    {
+     "id": "ultra-male",
+     "size": "3"
+    },
+    {
+     "id": "eros",
+     "size": "2"
+    },
+    {
+     "id": "le-beau",
+     "size": "2"
+    },
+    {
+     "id": "y-edp",
+     "size": "2"
+    }
+   ]
+  },
+  {
+   "id": "date",
+   "name": "Date Night Set",
+   "blurb": "Warm, sweet scents for evenings out, led by a 5ml Black Orchid.",
+   "items": [
+    {
+     "id": "tf-orchid",
+     "size": "5"
+    },
+    {
+     "id": "stronger",
+     "size": "3"
+    },
+    {
+     "id": "myslf",
+     "size": "2"
+    },
+    {
+     "id": "sauvage-edp",
+     "size": "2"
+    },
+    {
+     "id": "ultra-male",
+     "size": "2"
+    }
+   ]
+  },
+  {
+   "id": "niche",
+   "name": "Niche Collector Set",
+   "blurb": "Five niche bottles most people never get to try, led by a 5ml Layton.",
+   "items": [
+    {
+     "id": "layton",
+     "size": "5"
+    },
+    {
+     "id": "tf-oud",
+     "size": "3"
+    },
+    {
+     "id": "endymion",
+     "size": "2"
+    },
+    {
+     "id": "tf-orchid",
+     "size": "2"
+    },
+    {
+     "id": "lv-mille",
+     "size": "2"
+    }
+   ]
+  }
+ ],
+ "rules": {
+  "deliveryCents": 550,
+  "freeDeliveryCents": 7500,
+  "setSavingCents": 600,
+  "maxQty": 20,
+  "bundles": [
+   {
+    "qty": 12,
+    "cents": 2000
+   },
+   {
+    "qty": 8,
+    "cents": 1200
+   }
+  ]
+ }
+}

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Scentral SG: the app</title>
+<meta name="description" content="Scentral SG is Singapore’s fragrance decant shop. Try designer, niche and Arabic colognes in small vials, in the Scentral SG app.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0e1a">
+<meta property="og:title" content="Scentral SG: try before you buy">
+<meta property="og:description" content="Real cologne, hand-poured into small vials. Now in an app.">
+<meta property="og:image" content="https://scentralsg.com/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Inter:wght@300;400;500&family=Playfair+Display:ital@0;1&display=swap">
+<link rel="preload" as="image" href="vial/l/000.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="vial/s/000.webp" media="(max-width:760px)">
+<style>
+/* Same colours and type as the shop. */
+:root { --bg:#0a0e1a; --surface:#10162a; --gold:#dcc59c; --cream:#f4eee4; --gray:#a7acbc; --line:rgba(220,197,156,.16); --vh:1vh; }
+@supports (height:1svh) { :root { --vh:1svh; } }
+* { box-sizing:border-box; margin:0; }
+html { background:var(--bg); -webkit-text-size-adjust:100%; }
+body { color:var(--cream); font:300 1.0625rem/1.75 Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+:focus-visible { outline:2px solid #f2cf82; outline-offset:4px; }
+.caps { font:500 .72rem/1.6 Cinzel,serif; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); }
+h1,h2 { font:400 clamp(2.5rem,4.9vw,5rem)/1.08 'Playfair Display',serif; letter-spacing:-.01em; text-wrap:balance; }
+em { color:var(--gold); }
+p { color:var(--gray); max-width:27em; text-wrap:pretty; }
+.cta { display:inline-flex; align-items:center; justify-content:center; min-height:54px; padding:14px 34px; color:var(--bg); background:linear-gradient(135deg,#f4d58d 0%,#d9a84e 55%,#c08f3e 100%); box-shadow:0 8px 28px -10px rgba(226,180,90,.55); font:500 .76rem/1.4 Cinzel,serif; letter-spacing:.2em; text-transform:uppercase; text-decoration:none; text-align:center; transition:filter .25s,transform .25s; }
+.cta:hover { filter:brightness(1.08); transform:translateY(-2px); }
+
+header { position:fixed; inset:0 0 auto; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:max(14px,env(safe-area-inset-top)) clamp(18px,4vw,56px) 14px; }
+header::before { content:""; position:absolute; inset:0 0 -26px; z-index:-1; background:linear-gradient(var(--bg) 35%,rgba(10,14,26,0)); }
+.logo { display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--cream); }
+.logo img { width:46px; height:auto; }
+.logo .caps { color:var(--cream); }
+header .cta { min-height:46px; padding:10px 22px; font-size:.68rem; }
+
+/* Without motion (or without JavaScript) this is a plain page of sections. */
+.scene { padding:clamp(56px,9vw,110px) clamp(20px,6vw,90px); display:grid; gap:20px; justify-items:center; text-align:center; }
+.scene .caps { margin-bottom:4px; }
+.copy { display:grid; gap:18px; justify-items:center; }
+#s0 { padding-top:130px; }
+.glow { position:fixed; inset:0; z-index:-1; background:radial-gradient(ellipse 55% 50% at 74% 66%,rgba(226,180,90,.15),transparent 70%),radial-gradient(ellipse 60% 55% at 24% 30%,rgba(70,98,190,.24),transparent 70%); }
+.vial { width:auto; height:calc(74*var(--vh)); margin:-90px auto 0; }
+.ring,.mist,.note { display:none; }
+ol { list-style:none; padding:0; display:grid; gap:4px; }
+ol li { color:var(--cream); }
+.phone { position:relative; width:min(290px,70vw); aspect-ratio:686/1498; margin:0 auto; border-radius:13%/6%; padding:9px; background:#05070d; border:1px solid rgba(220,197,156,.42); box-shadow:0 40px 90px -30px #000,0 0 70px -20px rgba(226,180,90,.28); }
+.phone div { position:relative; width:100%; height:100%; border-radius:11.5%/5.3%; overflow:hidden; background:var(--bg); }
+.phone img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+.phone img + img { opacity:0; }
+footer { display:flex; justify-content:center; gap:28px; padding:22px 20px max(22px,env(safe-area-inset-bottom)); font-size:.9rem; color:var(--gray); }
+footer a { padding:10px 4px; text-underline-offset:4px; }
+
+/* The scrolling version. */
+.live main { height:calc(700*var(--vh)); }
+.live .stage { position:sticky; top:0; height:calc(100*var(--vh)); overflow:hidden; }
+.live .scene { position:absolute; inset:0; padding:0; display:block; text-align:left; opacity:0; pointer-events:none; will-change:opacity,transform; }
+.live .scene.on { pointer-events:auto; }
+.live #s0 { opacity:1; }
+.live .vialbox,.live .phonebox { position:absolute; left:0; top:0; z-index:2; will-change:transform; pointer-events:none; }
+.live .vial { position:absolute; margin:0; height:calc(100*var(--vh)); aspect-ratio:480/1500; left:0; top:0; transform:translate(-50%,-60.9%); }
+.live .bob { animation:bob 7s ease-in-out infinite; }
+@keyframes bob { 50% { transform:translateY(-1.3vh) rotate(.6deg); } }
+.live .phone { position:absolute; width:auto; height:calc(76*var(--vh)); transform:translate(-50%,-50%); }
+.live .ring { display:block; position:absolute; left:50%; top:50%; width:max(112vh,62vw); aspect-ratio:1; translate:-50% -50%; fill:none; stroke:var(--gold); stroke-width:.6; opacity:.26; }
+.live .mist { display:block; position:absolute; inset:0; width:100%; height:100%; z-index:3; pointer-events:none; }
+.live .note { display:block; position:absolute; left:0; top:0; z-index:1; width:clamp(60px,7.4vw,120px); will-change:transform,opacity; opacity:0; filter:drop-shadow(0 18px 24px rgba(0,0,0,.5)); }
+
+.live .copy { justify-items:start; position:absolute; top:50%; translate:0 -50%; width:min(35vw,540px); display:grid; gap:22px; }
+.live .l { left:clamp(40px,8vw,130px); }
+.live .r { right:clamp(40px,8vw,130px); }
+.live .big { position:absolute; top:50%; translate:0 -50%; font-size:clamp(3.4rem,8.3vw,8.6rem); white-space:nowrap; }
+.live .big.a { right:calc(50% + min(11vw,13.5vh)); }
+.live .big.b { left:calc(50% + min(11vw,13.5vh)); }
+.live #s3 .big { font-size:clamp(2.6rem,6vw,6.4rem); }
+.live #s0 .foot { position:absolute; left:clamp(40px,8vw,130px); right:clamp(40px,8vw,130px); bottom:calc(9*var(--vh)); display:flex; align-items:flex-end; justify-content:space-between; }
+.live #s0 .foot p { max-width:19em; }
+.live #s0 h1 { position:static; }
+.live ol li { color:#7d8398; padding:10px 0 10px 20px; border-left:1px solid var(--line); transition:color .35s,border-color .35s; }
+.live ol li.on { color:var(--cream); border-color:var(--gold); }
+.live #s5 .copy { left:50%; translate:-50% -50%; width:min(44vw,640px); justify-items:center; text-align:center; }
+
+@media (max-width:760px),(max-aspect-ratio:85/100) {
+  header .cta { padding:10px 16px; font-size:.64rem; letter-spacing:.12em; }
+  .logo .caps { display:none; }
+  body { font-size:1rem; line-height:1.65; }
+  .live .copy,.live .copy.l,.live .copy.r { left:24px; right:24px; width:auto; top:calc(12*var(--vh)); translate:none; text-align:center; justify-items:center; gap:12px; }
+  .live h2 { font-size:clamp(2.1rem,9.6vw,2.9rem); }
+  .live .big { font-size:min(16.5vw,9.4vh); left:0!important; right:0!important; text-align:center; translate:none; }
+  .live #s0 .big.a { top:calc(12.5*var(--vh)); } .live #s0 .big.b { top:calc(21.5*var(--vh)); }
+  .live #s3 .big { font-size:min(13vw,8vh); } .live #s3 .big.a { top:calc(12*var(--vh)); } .live #s3 .big.b { top:auto; bottom:calc(6*var(--vh)); }
+  .live #s0 .foot { left:24px; right:24px; bottom:calc(4.5*var(--vh)); justify-content:center; }
+  .live #s0 .foot p { display:none; }
+  .live .phone { height:calc(52*var(--vh)); padding:6px; }
+  .live ol { width:100%; grid-template-areas:"x"; } .live ol li { grid-area:x; opacity:0; border:0; padding:0; transition:opacity .3s; } .live ol li.on { opacity:1; }
+  .live #s5 .copy { left:24px; right:24px; width:auto; translate:none; }
+}
+@media (max-width:760px) and (max-height:700px) { .live .copy p { font-size:.93rem; line-height:1.5; } }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<header>
+  <a class="logo" href="#top" aria-label="Scentral SG, back to top"><img src="logo-mark.png" width="240" height="223" alt=""><span class="caps">Scentral SG</span></a>
+  <a class="cta" data-cta="short" href="https://wa.me/6587636011">Get the app</a>
+</header>
+<main id="top">
+  <div class="stage">
+    <svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><circle id="ring" cx="200" cy="200" r="196" pathLength="1" stroke-dasharray="1" transform="rotate(-140 200 200)"/></svg>
+
+    <section class="scene" id="s0" data-at="0">
+      <h1><span class="big a">Try Before</span> <em class="big b">You Buy.</em></h1>
+      <div class="vialbox" id="vialbox"><div class="bob"><img class="vial" id="still" src="vial/l/000.webp" width="480" height="1500" alt="A small Scentral SG glass vial filled with amber cologne"></div></div>
+      <div class="foot"><p>Real cologne, hand-poured into a vial small enough to try first.</p><a class="cta" data-cta="long" href="https://wa.me/6587636011">Get the app</a></div>
+    </section>
+
+    <section class="scene" id="s1" data-at="1"><div class="copy l">
+      <span class="caps">Same juice</span>
+      <h2>Hand-poured <em>from our bottles.</em></h2>
+      <p>Every decant comes from a full, authenticated bottle in our personal collection. What’s in the vial is exactly what’s in the bottle.</p>
+    </div></section>
+
+    <section class="scene" id="s2" data-at="2"><div class="copy r">
+      <span class="caps">The collection</span>
+      <h2><span id="count">20</span> scents. <em>Five sizes.</em></h2>
+      <p>Designer, niche and Arabic fragrances, from a 2ml sampler to a 20ml vial that lasts.</p>
+    </div></section>
+
+    <section class="scene" id="s3" data-at="3">
+      <h2><span class="big a">Wear it first.</span> <em class="big b">Decide later.</em></h2>
+    </section>
+
+    <section class="scene" id="s4" data-at="4"><div class="copy l">
+      <span class="caps">The app</span>
+      <h2>The whole shop, <em>in your pocket.</em></h2>
+      <ol id="steps"><li>Answer six questions and get three scents that suit you.</li><li>See every bottle, and filter by the notes you like.</li><li>Check what’s inside, pick a size, and order.</li></ol>
+    </div>
+      <div class="phonebox" id="phonebox"><div class="phone"><div><img src="app/quiz.webp" alt="The app’s scent quiz"><img src="app/shop.webp" alt="The app’s shop, with every scent"><img src="app/product.webp" alt="A scent’s notes and sizes in the app"></div></div></div>
+    </section>
+
+    <section class="scene" id="s5" data-at="6"><div class="copy">
+      <span class="caps">Scentral SG for iPhone</span>
+      <h2 id="end">The shop is moving <em>to the app.</em></h2>
+      <p id="perks"></p>
+      <a class="cta" data-cta="long" href="https://wa.me/6587636011">Get the app</a>
+    </div></section>
+  </div>
+</main>
+<footer><a href="https://wa.me/6587636011">WhatsApp</a><a href="privacy.html">Privacy</a></footer>
+
+<script>
+/* LAUNCH DAY: paste the App Store link between the quotes. Every button then says "Download the app". */
+const APP_URL = '';
+
+function setButtons(url) {
+  const ask = 'https://wa.me/6587636011?text=' + encodeURIComponent('Hi Scentral SG! Tell me when the app is out.');
+  for (const a of document.querySelectorAll('[data-cta]')) {
+    a.href = url || ask;
+    a.textContent = url ? (a.dataset.cta === 'short' ? 'Download' : 'Download the app') : (a.dataset.cta === 'short' ? 'Notify me' : 'Tell me when it’s out');
+  }
+  document.getElementById('end').innerHTML = url ? 'The shop has moved <em>to the app.</em>' : 'The shop is moving <em>to the app.</em>';
+  document.getElementById('perks').textContent = url ? 'Your next scent is a few taps away, delivered anywhere in Singapore.' : 'It’s nearly ready. Send us a message and we’ll tell you the day it’s out.';
+}
+setButtons(APP_URL);
+fetch('catalog.json').then(r => r.json()).then(c => { document.getElementById('count').textContent = c.products.length; }).catch(() => {});
+
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) (() => {
+  const $ = id => document.getElementById(id), root = document.documentElement;
+  const stage = document.querySelector('.stage'), vialbox = $('vialbox'), phonebox = $('phonebox'), ring = $('ring');
+  const scenes = [...document.querySelectorAll('.scene')].map(el => ({ el, at: +el.dataset.at }));
+  const shots = [...phonebox.querySelectorAll('img')], steps = [...$('steps').children];
+  root.classList.add('live');
+  stage.append(vialbox, phonebox);   // they travel between scenes, so they can't live inside one
+
+  /* ---- The decant: 120 rendered frames. 0-78 is one full turn, 78-119 lifts the cap. ---- */
+  const TURN = 78, LAST = 119;
+  const small = innerWidth <= 760, dir = small ? 'vial/s/' : 'vial/l/';
+  const canvas = document.createElement('canvas'); canvas.className = 'vial';
+  canvas.width = small ? 320 : 480; canvas.height = small ? 1000 : 1500;
+  canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', $('still').alt);
+  const ctx = canvas.getContext('2d'), frames = [];
+  let drawn = -1;
+  ctx.imageSmoothingQuality = 'high';
+  function draw(f) {
+    let best = -1;
+    for (let d = 0; d <= LAST; d++) { if (frames[f - d]) { best = f - d; break; } if (frames[f + d]) { best = f + d; break; } }
+    if (best < 0 || best === drawn) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(frames[best], 0, 0, canvas.width, canvas.height); drawn = best;
+  }
+  const order = [], seen = new Set();
+  for (const step of [39, 13, 6, 3, 1]) for (let i = 0; i <= LAST; i += step) if (!seen.has(i)) { seen.add(i); order.push(i); }
+  let next = 0;
+  function load() {
+    if (next >= order.length) return;
+    const i = order[next++], im = new Image();
+    im.src = dir + String(i).padStart(3, '0') + '.webp';
+    im.decode().then(() => {
+      frames[i] = im;
+      if (i === 0) $('still').replaceWith(canvas);
+      wake();
+    }).catch(() => {}).finally(load);
+  }
+
+  /* ---- Notes that drift round the vial in "20 scents". ---- */
+  const notes = [['vanilla', -1.2, -.55], ['lavender', 1.15, -.62], ['bergamot', -1.5, .12], ['geranium', 1.45, .02], ['cinnamon', -1.1, .68], ['oud', 1.1, .62]].map(([n, x, y], i) => {
+    const im = new Image(); im.src = 'notes/' + n + '.webp'; im.alt = ''; im.className = 'note'; stage.append(im);
+    return { im, x, y, i };
+  });
+
+  /* ---- Mist from the nozzle while the cap is off. ---- */
+  const fog = document.createElement('canvas'); fog.className = 'mist'; stage.append(fog);
+  const fx = fog.getContext('2d'); let puffs = [];
+
+  /* ---- Timeline. One unit is one screen of scrolling. ----
+     from/to: where the vial rests. x and y are percent of the screen, h is the vial's height in vh. */
+  const REST = {
+    wide:  [[0, .1, 50, 50, 70, -4], [.8, 1.25, 71, 50, 80, 9], [1.8, 2.3, 28, 50, 66, -8], [2.8, 3.5, 50, 58, 62, 0], [4, 5.25, 57, 60, 40, -12], [5.8, 6, 17, 52, 62, -9]],
+    tall:  [[0, .1, 50, 60.5, 48, -5], [.8, 1.25, 62, 70, 50, 11], [1.8, 2.3, 50, 71, 42, -7], [2.8, 3.5, 50, 60, 48, 0], [4, 5.15, 17, 76, 30, -10], [5.8, 6, 25, 74, 40, -9]],
+  };
+  const PHONE = { wide: [73, 50, 83, 50, .8], tall: [58, 70, 70, 74, .82] };
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => t * t * (3 - 2 * t);
+  const span = (u, a, b) => ease(clamp((u - a) / (b - a)));
+  const mix = (a, b, t) => a + (b - a) * t;
+
+  let W = 0, H = 0, tall = false, now = -1, goal = 0, px = 0, py = 0, tx = 0, ty = 0, raf = 0;
+  function measure() {
+    W = stage.clientWidth; H = stage.clientHeight; tall = W <= 760 || W / H < .85;
+    const d = Math.min(2, devicePixelRatio || 1);
+    fog.width = W * d; fog.height = H * d; fx.setTransform(d, 0, 0, d, 0, 0);
+    now = -1; wake();
+  }
+
+  function paint(u, dt) {
+    const rest = tall ? REST.tall : REST.wide;
+    let k = 0; while (k < rest.length - 1 && u >= rest[k + 1][0]) k++;
+    const a = rest[k], b = rest[k + 1], raw = b ? clamp((u - a[1]) / (b[0] - a[1])) : 0, t = ease(raw);
+    const at = i => b ? mix(a[i], b[i], t) : a[i];
+    const cap = span(u, 2.84, 3.12) * (1 - span(u, 3.26, 3.5));
+    draw(cap > 0 ? Math.round(mix(TURN, LAST, cap)) : Math.round(t * TURN) % TURN);
+
+    const lean = Math.sin(t * Math.PI) * (k % 2 ? -10 : 10);           // leans into each move
+    const x = at(2) / 100 * W + px * 14, y = at(3) / 100 * H + py * 10, s = at(4) / 72.8;
+    vialbox.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${at(5) + lean}deg)`;
+
+    for (const { el, at: c } of scenes) {
+      const long = c === 4 ? .95 : 0, d = u < c ? c - u : Math.max(0, u - c - long);
+      const o = c === 6 ? span(u, 5.6, 5.95) : c === 0 ? 1 - span(u, .12, .5) : 1 - span(d, c === 3 ? .3 : .24, .5);
+      el.style.opacity = o; el.style.transform = `translateY(${(u < c ? 1 : -1) * (1 - o) * 46}px)`; el.classList.toggle('on', o > .5);
+    }
+
+    const P = tall ? PHONE.tall : PHONE.wide, up = span(u, 3.55, 4), end = span(u, 5.2, 5.8);
+    phonebox.style.opacity = up;
+    phonebox.style.transform = `translate(${mix(P[0], P[2], end) / 100 * W - px * 8}px,${(mix(P[1], P[3], end) + (1 - up) * 45) / 100 * H}px) scale(${mix(1, P[4], end)}) rotate(${mix(3, 6, end)}deg)`;
+    const page = u < 4.32 ? 0 : u < 4.75 ? 1 : 2;
+    shots.forEach((im, i) => { im.style.opacity = i ? span(u, [0, 4.25, 4.68][i], [0, 4.4, 4.83][i]) : 1; });
+    steps.forEach((li, i) => li.classList.toggle('on', i === page));
+
+    const here = span(u, 1.55, 1.95) * (1 - span(u, 2.3, 2.65)), unit = tall ? W * .27 : H * .25;
+    for (const n of notes) {
+      const spin = (u - 2) * .7, r = 1 + (1 - here) * .6;
+      const nx = n.x * Math.cos(spin) - n.y * Math.sin(spin) * .5, ny = n.y * Math.cos(spin) + n.x * Math.sin(spin) * .5;
+      n.im.style.opacity = here;
+      n.im.style.transform = `translate(${x + nx * unit * r + px * (n.i + 1) * 5}px,${y + ny * unit * r * 1.25 + py * (n.i + 1) * 4}px) translate(-50%,-50%) rotate(${spin * 60 + n.i * 25}deg) scale(${tall ? .85 : 1})`;
+    }
+
+    ring.style.strokeDashoffset = 1 - clamp(.24 + u / 6 * .76);
+    ring.parentNode.style.rotate = u * 24 + 'deg';
+
+    fx.clearRect(0, 0, W, H);
+    const open = cap > .96 && u > 2.9 && u < 3.4;
+    if (open && puffs.length < 150) for (let i = 0; i < 4; i++) {
+      const dirX = tall ? 1 : (Math.random() < .5 ? 1 : -1), v = 90 + Math.random() * 260;
+      puffs.push({ x, y: y - H * at(4) / 100 * .33, vx: v * dirX * (tall ? .5 : 1), vy: (Math.random() - .62) * v * .5, r: .6 + Math.random() * 1.7, life: 1 });
+    }
+    puffs = puffs.filter(q => (q.life -= dt * (open ? .55 : 1.6)) > 0);
+    for (const q of puffs) {
+      q.vx *= 1 - dt * 1.1; q.vy += dt * 22; q.x += q.vx * dt; q.y += q.vy * dt;
+      fx.globalAlpha = q.life * .75; fx.fillStyle = q.r > 1.5 ? '#fff3d6' : '#e8c987'; fx.beginPath(); fx.arc(q.x, q.y, q.r, 0, 7); fx.fill();
+    }
+    fx.globalAlpha = 1;
+  }
+
+  let last = 0;
+  function tick(t) {
+    const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
+    goal = clamp(scrollY / H, 0, 6);
+    now = now < 0 ? goal : now + (goal - now) * (1 - Math.exp(-dt * 9));
+    px += (tx - px) * .06; py += (ty - py) * .06;
+    if (Math.abs(goal - now) < .0005) now = goal;
+    paint(now, dt);
+    const busy = now !== goal || puffs.length || (now > 2.9 && now < 3.4) || Math.abs(tx - px) + Math.abs(ty - py) > .004;
+    raf = busy ? requestAnimationFrame(tick) : 0;
+  }
+  function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+
+  addEventListener('scroll', wake, { passive: true });
+  addEventListener('resize', measure);
+  if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { tx = e.clientX / W * 2 - 1; ty = e.clientY / H * 2 - 1; wake(); });
+  // Tabbing to a button brings its scene into view.
+  stage.addEventListener('focusin', e => { const s = e.target.closest('.scene'); if (s && !s.classList.contains('on')) scrollTo(0, +s.dataset.at * H); });
+  measure();
+  for (let i = 0; i < 6; i++) load();
+})();
+</script>
+</body>
+</html>
